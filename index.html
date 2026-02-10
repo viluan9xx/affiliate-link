@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ chuyển đổi Link Affiliate</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h2 { color: #ee4d2d; margin-top: 0; }
+        p { color: #666; font-size: 14px; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.2s; }
+        .btn-main { background-color: #ee4d2d; color: white; }
+        .btn-main:hover { background-color: #d73211; }
+        .result-box { display: none; margin-top: 20px; padding: 15px; background: #fff5f2; border-radius: 8px; border: 1px solid #ffdbd0; }
+        #finalLink { word-break: break-all; font-size: 13px; color: #333; margin-bottom: 10px; display: block; background: #fff; padding: 10px; border-radius: 5px; }
+        .btn-copy { background-color: #28a745; color: white; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>SHOP AFFILIATE</h2>
+    <p>Dán link sản phẩm để nhận link hoa hồng</p>
+    
+    <input type="text" id="rawLink" placeholder="Dán link sản phẩm Shopee...">
+
+    <button class="btn-main" onclick="convertLink()">LẤY LINK HOA HỒNG</button>
+
+    <div id="resultArea" class="result-box">
+        <label style="font-size: 12px; font-weight: bold; color: #555;">LINK CỦA BẠN:</label>
+        <span id="finalLink"></span>
+        <button class="btn-copy" onclick="copyText()">SAO CHÉP</button>
+    </div>
+</div>
+
+<script>
+    const MY_ID = "17371250300";
+
+    function convertLink() {
+        const raw = document.getElementById('rawLink').value.trim();
+        const resultArea = document.getElementById('resultArea');
+        const finalLink = document.getElementById('finalLink');
+
+        if(!raw) {
+            alert("Vui lòng dán link sản phẩm!");
+            return;
+        }
+
+        try {
+            // Cơ chế: Nối ID của bạn vào tham số smtt để sàn ghi nhận hoa hồng cho bạn
+            let separator = raw.includes('?') ? '&' : '?';
+            let converted = `${raw}${separator}smtt=${MY_ID}`;
+
+            finalLink.innerText = converted;
+            resultArea.style.display = 'block';
+        } catch (e) {
+            alert("Có lỗi xảy ra, vui lòng thử lại!");
+        }
+    }
+
+    function copyText() {
+        const text = document.getElementById('finalLink').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Đã sao chép thành công!");
+        });
+    }
+</script>
+
+</body>
+</html>
